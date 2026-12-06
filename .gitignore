@@ -20,3 +20,4 @@ data/processed/
 # Database backups
 *.dump
 *.backup
+data/

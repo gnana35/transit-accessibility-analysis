@@ -23,6 +23,7 @@ executing==2.3.0
 fastjsonschema==2.21.2
 fonttools==4.60.2
 fqdn==1.6.0
+GeoAlchemy2==0.17.1
 geopandas==1.0.1
 h11==0.16.0
 httpcore==1.0.9
