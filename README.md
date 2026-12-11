@@ -67,7 +67,7 @@ after registration.
 from the December 2026 version used here. To reproduce the exact
 results, use the copies provided in the Google Drive folder.
 
-#### 2. ACS Demographic Data [ The ACS data is already included in the zip. A free Census API key is only needed if you want to re-download it]
+#### 2. ACS Demographic Data [ However, a free Census API key is required when running Notebook 01 to retrieve demographic data through the Census API.]
 
 The demographic data is retrieved automatically through
 the Census API in Notebook 01.
