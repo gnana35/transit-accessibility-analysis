@@ -31,15 +31,65 @@ CS 210: Data Management at Rutgers University.
 4. Can machine learning identify groups of census tracts with similar
    demographic and transportation characteristics?
 
+
 ## Data Sources
 
-| Dataset | Source | Purpose |
-|---|---|---|
-| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules |
-| Rail GTFS | NJ Transit | Train stations, routes, trips, and schedules |
-| ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability |
-| TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries |
-| Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers |
+| Dataset | Source | Purpose | Download Link |
+|---|---|---|---|
+| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
+| Rail GTFS | NJ Transit | Train stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
+| ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability | [ACS 2024 Data API](https://www.census.gov/data/developers/data-sets/acs-5year/2024.html) |
+| TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries | [Download NJ Census Tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_34_tract.zip) |
+| Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers | [Download NJ Population Centers](https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR34.txt) |
+
+### Downloading and Preparing the Datasets
+
+#### 1. NJ Transit Bus and Rail GTFS
+
+- Visit the NJ Transit Developer Portal
+- Register or log in to access the GTFS datasets
+- Download the GTFS-BUS and GTFS-RAIL datasets
+- Extract the bus dataset into `data/gtfs_bus/`
+- Extract the rail dataset into `data/gtfs_rail/`
+
+#### 2. ACS Demographic Data
+
+The demographic data is retrieved automatically through
+the Census API in Notebook 01.
+
+A free Census API key is required.
+
+API key registration:
+https://api.census.gov/data/key_signup.html
+
+API endpoints used:
+- https://api.census.gov/data/2024/acs/acs5
+- https://api.census.gov/data/2024/acs/acs5/subject
+
+Enter the API key when prompted during notebook execution.
+The collected data is saved in `data/acs/acs_middlesex.csv`
+
+#### 3. TIGER/Line Census Tract Boundaries
+
+- Download `tl_2024_34_tract.zip`
+- Extract all files into `data/tracts/`
+- Keep all shapefile components together
+
+#### 4. Population-Weighted Census Tract Centers
+
+- Download `CenPop2020_Mean_TR34.txt`
+- Save the file in `data/centroids/`
+
+### Dataset Reproducibility Note
+
+The analysis uses the 2020–2024 ACS estimates,
+2024 TIGER/Line census tract boundaries, and 2020
+population centers.
+
+NJ Transit GTFS schedules are periodically updated.
+The scheduled service analysis uses December 9, 2026.
+Downloading newer GTFS feeds may produce different results
+or require selecting a different service date.
 
 ### Data Collection
 
@@ -198,23 +248,6 @@ Place CenPop2020_Mean_TR34.txt in data/centroids/.
 The demographic data is collected through the Census API
 in Notebook 01. A Census API key is required.
 
-### Census API Key Setup
-
-To obtain a free API key:
-
-1. Visit https://api.census.gov/data/key_signup.html
-2. Complete the registration form
-3. Check your email for the API key and activation link
-4. Activate the API key using the provided link
-5. Open 01_data_collection.ipynb
-6. Enter your API key when prompted during execution 
-
-The API key is entered securely at runtime using Python's
-getpass module and is not hardcoded into the notebook
-
-The collected demographic data is saved locally as:
-
-data/acs/acs_middlesex.csv
 
 ### 6. Run the notebooks
 
