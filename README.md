@@ -1,4 +1,5 @@
-## Identifying Public Transportation Accessibility Gaps for Older Adults and Individuals with Disabilities in Middlesex County, New Jersey
+# Public Transportation Accessibility Analysis in Middlesex County, NJ
+
 ## Project Overview
 
 This project investigates public transportation accessibility gaps
@@ -6,7 +7,7 @@ for older adults and individuals with disabilities in Middlesex
 County, New Jersey.
 
 The analysis combines demographic information, geographic boundaries,
-population weighted census tract centers, and NJ Transit bus and rail
+population-weighted census tract centers, and NJ Transit bus and rail
 data to identify areas where transportation availability may not
 adequately meet community needs.
 
@@ -17,7 +18,7 @@ statistical analysis, and machine learning.
 This project was developed as an individual final project for
 CS 210: Data Management at Rutgers University.
 
-## Research Questions Focused on
+## Research Questions
 
 1. How are older adults and individuals with disabilities distributed
    across Middlesex County?
@@ -31,72 +32,15 @@ CS 210: Data Management at Rutgers University.
 4. Can machine learning identify groups of census tracts with similar
    demographic and transportation characteristics?
 
-
 ## Data Sources
 
-| Dataset | Source | Purpose | Download Link |
-|---|---|---|---|
-| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
-| Rail GTFS | NJ Transit | Train stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
-| ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability | [ACS 2024 Data API](https://www.census.gov/data/developers/data-sets/acs-5year/2024.html) |
-| TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries | [Download NJ Census Tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_34_tract.zip) |
-| Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers | [Download NJ Population Centers](https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR34.txt) |
-
-### Dataset Access
-
-All original datasets used in this project are available
-through the Google Drive folder in the codebench submission document labeled "Dataset Access Information". 
-
-Official data source links are also provided for reference.
-
-### Downloading and Preparing the Datasets
-
-#### 1. NJ Transit Bus and Rail GTFS
-
-- Visit the NJ Transit Developer Portal
-- Register or log in to access the GTFS datasets
-- Download the GTFS-BUS and GTFS-RAIL datasets
-- Extract the bus dataset into `data/gtfs_bus/`
-- Extract the rail dataset into `data/gtfs_rail/`
-
-#### 2. ACS Demographic Data
-
-The demographic data is retrieved automatically through
-the Census API in Notebook 01.
-
-A free Census API key is required.
-
-API key registration:
-https://api.census.gov/data/key_signup.html
-
-API endpoints used:
-- https://api.census.gov/data/2024/acs/acs5
-- https://api.census.gov/data/2024/acs/acs5/subject
-
-Enter the API key when prompted during notebook execution.
-The collected data is saved in `data/acs/acs_middlesex.csv`
-
-#### 3. TIGER/Line Census Tract Boundaries
-
-- Download `tl_2024_34_tract.zip`
-- Extract all files into `data/tracts/`
-- Keep all shapefile components together
-
-#### 4. Population-Weighted Census Tract Centers
-
-- Download `CenPop2020_Mean_TR34.txt`
-- Save the file in `data/centroids/`
-
-### Dataset Reproducibility Note
-
-The analysis uses the 2020–2024 ACS estimates,
-2024 TIGER/Line census tract boundaries, and 2020
-population centers.
-
-NJ Transit GTFS schedules are periodically updated.
-The scheduled service analysis uses December 9, 2026.
-Downloading newer GTFS feeds may produce different results
-or require selecting a different service date.
+| Dataset | Source | Purpose |
+|---|---|---|
+| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules |
+| Rail GTFS | NJ Transit | Train stations, routes, trips, and schedules |
+| ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability |
+| TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries |
+| Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers |
 
 ### Data Collection
 
@@ -112,7 +56,6 @@ the repository.
 
 The scheduled service analysis uses Wednesday, December 9, 2026,
 as the selected weekday.
-
 
 ## Technologies Used
 
@@ -254,8 +197,7 @@ Keep all shapefile components together.
 Place CenPop2020_Mean_TR34.txt in data/centroids/.
 
 The demographic data is collected through the Census API
-in Notebook 01. A Census API key is required.
-
+in Notebook 01. A Census API key may be required.
 
 ### 6. Run the notebooks
 
@@ -418,3 +360,41 @@ To execute the representative queries against the populated database:
 psql -h localhost -d transit -v ON_ERROR_STOP=1 -f sql/queries.sql
 ```
 
+Schema restoration and query execution were verified.
+A complete end-to-end rebuild of the data collection and
+analysis pipeline was not independently tested.
+
+## Limitations
+
+- Geographic proximity is based on straight-line distance
+  rather than actual walking routes.
+
+- Population-weighted centers do not represent the exact
+  location of every resident.
+
+- The GTFS datasets do not contain wheelchair boarding
+  information, limiting the assessment of physical accessibility.
+
+- Scheduled service frequency does not account for delays,
+  cancellations, or actual passenger experiences.
+
+- Service frequency is based on one selected weekday.
+
+- The transportation gap score uses equal weighting and
+  is not an externally validated accessibility index.
+
+- K-means clustering is exploratory and does not establish
+  causal relationships.
+
+- Updated GTFS datasets may produce different results because
+  transportation schedules change over time.
+
+## Author
+
+Gnana Varshita Chakka
+
+Rutgers University
+
+CS 210: Data Management
+
+Fall 2026
