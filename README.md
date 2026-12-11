@@ -42,6 +42,13 @@ CS 210: Data Management at Rutgers University.
 | TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries | [Download NJ Census Tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_34_tract.zip) |
 | Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers | [Download NJ Population Centers](https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR34.txt) |
 
+### Dataset Access
+
+All original datasets used in this project are available
+through the Google Drive folder in the codebench submission document labeled "Dataset Access Information". 
+
+Official data source links are also provided for reference.
+
 ### Downloading and Preparing the Datasets
 
 #### 1. NJ Transit Bus and Rail GTFS
@@ -105,6 +112,7 @@ the repository.
 
 The scheduled service analysis uses Wednesday, December 9, 2026,
 as the selected weekday.
+
 
 ## Technologies Used
 
