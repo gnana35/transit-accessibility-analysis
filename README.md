@@ -1,5 +1,4 @@
-# Public Transportation Accessibility Analysis in Middlesex County, NJ
-
+## Identifying Public Transportation Accessibility Gaps for Older Adults and Individuals with Disabilities in Middlesex County, New Jersey
 ## Project Overview
 
 This project investigates public transportation accessibility gaps
@@ -7,7 +6,7 @@ for older adults and individuals with disabilities in Middlesex
 County, New Jersey.
 
 The analysis combines demographic information, geographic boundaries,
-population-weighted census tract centers, and NJ Transit bus and rail
+population weighted census tract centers, and NJ Transit bus and rail
 data to identify areas where transportation availability may not
 adequately meet community needs.
 
@@ -18,7 +17,7 @@ statistical analysis, and machine learning.
 This project was developed as an individual final project for
 CS 210: Data Management at Rutgers University.
 
-## Research Questions
+## Research Questions Focused on
 
 1. How are older adults and individuals with disabilities distributed
    across Middlesex County?
@@ -197,7 +196,25 @@ Keep all shapefile components together.
 Place CenPop2020_Mean_TR34.txt in data/centroids/.
 
 The demographic data is collected through the Census API
-in Notebook 01. A Census API key may be required.
+in Notebook 01. A Census API key is required.
+
+### Census API Key Setup
+
+To obtain a free API key:
+
+1. Visit https://api.census.gov/data/key_signup.html
+2. Complete the registration form
+3. Check your email for the API key and activation link
+4. Activate the API key using the provided link
+5. Open 01_data_collection.ipynb
+6. Enter your API key when prompted during execution 
+
+The API key is entered securely at runtime using Python's
+getpass module and is not hardcoded into the notebook
+
+The collected demographic data is saved locally as:
+
+data/acs/acs_middlesex.csv
 
 ### 6. Run the notebooks
 
@@ -359,33 +376,4 @@ To execute the representative queries against the populated database:
 ```bash
 psql -h localhost -d transit -v ON_ERROR_STOP=1 -f sql/queries.sql
 ```
-
-Schema restoration and query execution were verified.
-A complete end-to-end rebuild of the data collection and
-analysis pipeline was not independently tested.
-
-## Limitations
-
-- Geographic proximity is based on straight-line distance
-  rather than actual walking routes.
-
-- Population-weighted centers do not represent the exact
-  location of every resident.
-
-- The GTFS datasets do not contain wheelchair boarding
-  information, limiting the assessment of physical accessibility.
-
-- Scheduled service frequency does not account for delays,
-  cancellations, or actual passenger experiences.
-
-- Service frequency is based on one selected weekday.
-
-- The transportation gap score uses equal weighting and
-  is not an externally validated accessibility index.
-
-- K-means clustering is exploratory and does not establish
-  causal relationships.
-
-- Updated GTFS datasets may produce different results because
-  transportation schedules change over time.
 
