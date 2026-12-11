@@ -45,7 +45,7 @@ CS 210: Data Management at Rutgers University.
 ### Dataset Access
 
 All original datasets used in this project are available
-through the Google Drive folder in the codebench submission document labeled "Dataset Access Information". 
+through the Google Drive folder in the codebench submission document labeled "Dataset Access Information".
 
 Official data source links are also provided for reference.
 
@@ -67,7 +67,7 @@ after registration.
 from the December 2026 version used here. To reproduce the exact
 results, use the copies provided in the Google Drive folder.
 
-#### 2. ACS Demographic Data
+#### 2. ACS Demographic Data [ The ACS data is already included in the zip. A free Census API key is only needed if you want to re-download it]
 
 The demographic data is retrieved automatically through
 the Census API in Notebook 01.
@@ -76,10 +76,6 @@ A free Census API key is required.
 
 API key registration:
 https://api.census.gov/data/key_signup.html
-
-API endpoints used:
-- https://api.census.gov/data/2024/acs/acs5
-- https://api.census.gov/data/2024/acs/acs5/subject
 
 Enter the API key when prompted during notebook execution.
 The collected data is saved in `data/acs/acs_middlesex.csv`
