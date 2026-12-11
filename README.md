@@ -1,4 +1,4 @@
-## Identifying Public Transportation Accessibility Gaps for Older Adults and Individuals with Disabilities in Middlesex County, New Jersey
+# Identifying Public Transportation Accessibility Gaps for Older Adults and Individuals with Disabilities in Middlesex County, New Jersey
 ## Project Overview
 
 This project investigates public transportation accessibility gaps
@@ -36,8 +36,8 @@ CS 210: Data Management at Rutgers University.
 
 | Dataset | Source | Purpose | Download Link |
 |---|---|---|---|
-| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
-| Rail GTFS | NJ Transit | Train stops, routes, trips, and schedules | [NJ Transit Developer Portal](https://developer.njtransit.com/registration/loginsein) |
+| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules | [https://mobilitydatabase.org]
+| Rail GTFS | NJ Transit | Train stops, routes, trips, and schedules | [https://mobilitydatabase.org]
 | ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability | [ACS 2024 Data API](https://www.census.gov/data/developers/data-sets/acs-5year/2024.html) |
 | TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries | [Download NJ Census Tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_34_tract.zip) |
 | Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers | [Download NJ Population Centers](https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR34.txt) |
@@ -53,11 +53,19 @@ Official data source links are also provided for reference.
 
 #### 1. NJ Transit Bus and Rail GTFS
 
-- Visit the NJ Transit Developer Portal
-- Register or log in to access the GTFS datasets
-- Download the GTFS-BUS and GTFS-RAIL datasets
-- Extract the bus dataset into `data/gtfs_bus/`
-- Extract the rail dataset into `data/gtfs_rail/`
+The GTFS feeds used in this project were downloaded in December 2026
+from the Mobility Database, which mirrors NJ TRANSIT's official feeds.
+
+- Go to https://mobilitydatabase.org and search for "NJ Transit"
+- Open the **Bus** feed (mdb-508) and click **Download Latest**
+- Open the **Rail** feed (mdb-509) and click **Download Latest**
+
+The same feeds are also available from the NJ TRANSIT Developer Portal
+after registration.
+
+**Note:** "Download Latest" returns the current feed, which may differ
+from the December 2026 version used here. To reproduce the exact
+results, use the copies provided in the Google Drive folder.
 
 #### 2. ACS Demographic Data
 
@@ -417,4 +425,12 @@ To execute the representative queries against the populated database:
 ```bash
 psql -h localhost -d transit -v ON_ERROR_STOP=1 -f sql/queries.sql
 ```
-
+## Limitations
+- Neither GTFS feed includes the `wheelchair_boarding` field, so physical
+  accessibility of bus stops could not be measured.
+- Distances are straight-line from population-weighted tract centers,
+  not walking network distances.
+- Private shuttles (e.g., those run by retirement communities) are not
+  included in NJ TRANSIT GTFS.
+- Service frequency reflects one sample weekday.
+- ACS estimates have margins of error, especially for small tracts.
