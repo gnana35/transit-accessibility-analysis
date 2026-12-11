@@ -1,76 +1,391 @@
-# Public Transportation Accessibility Analysis
+# Public Transportation Accessibility Analysis in Middlesex County, NJ
 
 ## Project Overview
-This project investigates public transportation accessibility gaps for older adults and individuals with disabilities across census tracts in Middlesex County, New Jersey.
 
-The objective is to determine whether public transportation availability aligns with the potential transportation needs of different communities.
+This project investigates public transportation accessibility gaps
+for older adults and individuals with disabilities in Middlesex
+County, New Jersey.
 
-## Course
-CS 210 — Data Management in Data Science  
-Rutgers University — Fall 2026
+The analysis combines demographic information, geographic boundaries,
+population-weighted census tract centers, and NJ Transit bus and rail
+data to identify areas where transportation availability may not
+adequately meet community needs.
+
+PostgreSQL and PostGIS are used for data storage, integration, and
+spatial analysis. Python is used for data cleaning, visualization,
+statistical analysis, and machine learning.
+
+This project was developed as an individual final project for
+CS 210: Data Management at Rutgers University.
+
+## Research Questions
+
+1. How are older adults and individuals with disabilities distributed
+   across Middlesex County?
+
+2. How does public transportation availability vary across census
+   tracts?
+
+3. Which census tracts have high transportation needs but limited
+   transportation availability?
+
+4. Can machine learning identify groups of census tracts with similar
+   demographic and transportation characteristics?
 
 ## Data Sources
 
-- NJ TRANSIT Bus GTFS
-- NJ TRANSIT Rail GTFS
-- U.S. Census ACS 2020–2024 Five-Year Estimates
-- Census TIGER/Line Shapefiles (2024)
-- Census Population-Weighted Centroids (2020)
-- NJ TRANSIT Station Accessibility Information (planned)
-- EPA Smart Location Database (2021, planned benchmark)
+| Dataset | Source | Purpose |
+|---|---|---|
+| Bus GTFS | NJ Transit | Bus stops, routes, trips, and schedules |
+| Rail GTFS | NJ Transit | Train stations, routes, trips, and schedules |
+| ACS 2020–2024 (5-year) | U.S. Census Bureau | Age, disability, population, and household vehicle availability |
+| TIGER/Line 2024 | U.S. Census Bureau | Census tract boundaries |
+| Population Centers 2020 | U.S. Census Bureau | Population-weighted census tract centers |
 
-## Tools and Technologies
+### Data Collection
 
-- Python, Pandas, NumPy
-- PostgreSQL, PostGIS
-- SQLAlchemy, GeoAlchemy2
+The study focuses on 192 census tracts in Middlesex County,
+New Jersey (county FIPS code 023, state FIPS code 34).
+
+The transit datasets contain 16,793 stop records across the bus
+and rail networks.
+
+Raw datasets are stored locally in the data directory.
+They must be obtained separately if they are not included in
+the repository.
+
+The scheduled service analysis uses Wednesday, December 9, 2026,
+as the selected weekday.
+
+## Technologies Used
+
+- Python
+- PostgreSQL
+- PostGIS
+- Pandas and NumPy
 - GeoPandas
-- Matplotlib, Seaborn
+- SQLAlchemy and GeoAlchemy2
+- Matplotlib and Seaborn
 - Scikit-learn
 - Jupyter Notebook
+- Visual Studio Code
 - Git and GitHub
 
-## Current Progress
+## Project Structure
 
-### Completed
-- [x] Project environment and database setup
-- [x] Essential dataset collection
-- [x] PostgreSQL integration of eight database tables
-- [x] SQL and spatial indexing
-- [x] Initial data quality assessment
-- [x] Demographic and geographic data integration
-- [x] Exploratory data analysis
-- [x] Demographic and transportation visualizations
-- [x] Low-population tract sensitivity analysis
+```
+transit-accessibility-analysis/
+├── data/
+│   ├── acs/
+│   ├── centroids/
+│   ├── gtfs_bus/
+│   ├── gtfs_rail/
+│   └── tracts/
+├── notebooks/
+│   ├── 01_data_collection.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_exploratory_analysis.ipynb
+│   ├── 04_accessibility_analysis.ipynb
+│   └── 05_machine_learning.ipynb
+├── sql/
+│   ├── schema.sql
+│   └── queries.sql
+├── outputs/
+│   ├── figures/
+│   └── results/
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-### Remaining
-- [ ] Comprehensive data cleaning
-- [ ] Transit stop proximity calculations
-- [ ] Scheduled service frequency analysis
-- [ ] Transportation need and access scores
-- [ ] Accessibility gap analysis
-- [ ] Feature scaling and K-means clustering
-- [ ] Model evaluation and cluster interpretation
-- [ ] EPA benchmark comparison
-- [ ] Database performance evaluation
-- [ ] Final report
+## Database Design
 
-## Preliminary Findings
+The project uses a PostgreSQL database with the PostGIS extension
+to integrate demographic, geographic, and transportation datasets.
 
-- Successfully integrated approximately 2.5 million records into PostgreSQL
-- Collected demographic information for 192 census tracts
-- Identified no missing demographic values or duplicate GEOIDs in the integrated demographic dataset
-- Identified two low-population census tracts with 16 and 35 residents
-- Neither downloaded GTFS feed contains the wheelchair boarding accessibility field
-- The correlation between older adult share and disability share decreased from 0.735 to 0.602 after excluding the two low-population tracts
-- Preliminary maps suggest potential geographic differences between transportation needs and transit stop availability
+### Database Tables
 
-These findings are exploratory and require further analysis
+| Table | Records |
+|---|---:|
+| stops | 16,793 |
+| routes | 280 |
+| trips | 50,476 |
+| stop_times | 2,476,080 |
+| calendar_dates | 2,540 |
+| tracts | 192 |
+| tract_centroids | 192 |
+| demographics | 192 |
+| accessibility_features | 192 |
+| cluster_results | 190 |
 
-## Data Availability
+The database includes six indexes to support spatial operations
+and relational joins.
 
-Raw datasets are excluded from this repository due to file size considerations. Census API credentials are not included for security reasons.
+Logical relationships between the GTFS tables use identifiers
+together with the feed type to distinguish bus and rail records.
+Census tract datasets are integrated using GEOID.
 
-## Project Status
+Uniqueness and relational integrity were checked during data
+cleaning rather than enforced through explicit primary and
+foreign key constraints.
 
-In progress — Midway project milestone, December 6, 2026 
+The schema.sql file documents the database structure, while
+queries.sql contains ten representative SQL queries used for
+validation, spatial analysis, scheduled service calculations,
+and result summaries.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/gnana35/transit-accessibility-analysis.git
+cd transit-accessibility-analysis
+```
+
+### 2. Create a Python virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Python dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The project was developed using Python 3.9.6, PostgreSQL 19.0,
+and PostGIS 3.7.
+
+### 4. Create the PostgreSQL database
+
+Install PostgreSQL and PostGIS before proceeding.
+
+Make sure the PostgreSQL server is running on localhost,
+port 5432.
+
+```bash
+createdb -h localhost transit
+psql -h localhost -d transit -c "CREATE EXTENSION IF NOT EXISTS postgis;"
+```
+
+The notebooks use the following database connection:
+
+```python
+postgresql://localhost:5432/transit
+```
+
+Update the connection settings if your local PostgreSQL
+configuration is different.
+
+### 5. Prepare the datasets
+
+Create the local data directories:
+
+```bash
+mkdir -p data/acs data/centroids data/gtfs_bus data/gtfs_rail data/tracts
+```
+
+Place the extracted bus GTFS files in data/gtfs_bus/ and
+the extracted rail GTFS files in data/gtfs_rail/.
+
+The Census tract boundary files should be placed in data/tracts/.
+Keep all shapefile components together.
+
+Place CenPop2020_Mean_TR34.txt in data/centroids/.
+
+The demographic data is collected through the Census API
+in Notebook 01. A Census API key may be required.
+
+### 6. Run the notebooks
+
+Open Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Select the project's Python environment and execute the
+notebooks in numerical order.
+
+Start with an empty transit database with PostGIS enabled.
+Notebook 01 handles the initial data imports and table creation.
+
+Do not import schema.sql before running Notebook 01, because
+the data collection notebook creates database tables.
+
+Avoid repeatedly running the initial import notebook against
+an already populated database.
+
+## Notebook Workflow
+
+| Notebook | Description |
+|---|---|
+| 01 - Data Collection | Collect and import transportation, demographic, and geographic datasets. |
+| 02 - Data Cleaning | Validate records, missing values, duplicates, geographic information, and relationships between tables. |
+| 03 - Exploratory Analysis | Examine demographic distributions, correlations, and geographic patterns. |
+| 04 - Accessibility Analysis | Calculate transit proximity, nearby stops, service frequency, and transportation gap scores. |
+| 05 - Machine Learning | Apply K-means clustering, evaluate model performance, and examine clustering stability. |
+
+## Methodology
+
+### Data Cleaning
+
+The datasets were checked for duplicate records, missing values,
+invalid geographic coordinates, and unmatched identifiers.
+
+Two census tracts with populations below 500 were excluded
+from the primary analysis because small population sizes
+can result in unstable demographic proportions.
+
+All 192 census tracts were retained in the database, while
+190 were used for the primary analysis and clustering.
+
+### Transportation Need
+
+Transportation need was estimated using:
+
+- Percentage of residents aged 65 and older
+- Percentage of residents with disabilities
+- Percentage of households without a vehicle
+
+### Transportation Availability
+
+Transportation availability was estimated using:
+
+- Distance to the nearest transit stop
+- Number of transit stops within 400 meters
+- Scheduled peak-hour service frequency
+- Scheduled midday service frequency
+
+An additional 800-meter analysis was conducted to examine
+the sensitivity of the results to distance thresholds.
+
+### Transportation Gap Score
+
+The demographic and transportation indicators were standardized
+using z-scores.
+
+The transportation gap score was calculated as:
+
+Gap Score = Transportation Need Score - Transportation Availability Score
+
+Higher scores indicate areas where transportation needs are
+relatively high compared with available public transportation.
+
+The indicators were equally weighted as an exploratory
+methodological decision.
+
+### Machine Learning
+
+K-means clustering was applied to seven standardized demographic
+and transportation features.
+
+Models with 2 to 10 clusters were evaluated using inertia
+and silhouette scores.
+
+The selected three-cluster model was further evaluated through
+random-seed stability testing and feature sensitivity analysis.
+
+## Key Findings
+
+- Only 37.5% of the 192 census tracts had a transit stop
+  within 400 meters of their population-weighted center.
+
+- Approximately 69.8% had a transit stop within 800 meters.
+
+- Four census tracts consistently appeared among the areas
+  with the highest transportation gap scores.
+
+- These four tracts were also grouped together by K-means
+  clustering.
+
+- The three-cluster model achieved the highest silhouette
+  score of 0.4064 among the evaluated configurations.
+
+- Across 20 random seeds, the mean Adjusted Rand Index
+  was approximately 0.9957, indicating high stability
+  across model initializations.
+
+### Cluster Summary
+
+| Cluster | Census Tracts | Mean Nearest Transit Distance |
+|---|---:|---:|
+| Relatively well served | 47 | 178 m |
+| High need, very limited availability | 4 | 7,326 m |
+| Lower need, limited availability | 139 | 1,395 m |
+
+## Results and Visualizations
+
+The outputs directory contains 12 visualizations and seven
+CSV files generated during the analysis.
+
+Important results include:
+
+- accessibility_features.csv
+- accessibility_primary.csv
+- top10_transportation_gaps.csv
+- cluster_results.csv
+- cluster_profiles.csv
+- cluster_stability.csv
+- kmeans_evaluation.csv
+
+Visualizations include demographic distributions, correlation
+plots, transit stop maps, transportation gap maps, and
+machine learning cluster maps.
+
+## Database Verification
+
+The database schema was successfully restored in a separate
+PostgreSQL test database.
+
+The restoration recreated all ten project tables and six
+indexes with the PostGIS extension enabled.
+
+All ten representative SQL queries were successfully executed
+against the populated project database.
+
+To test the database structure independently:
+
+```bash
+createdb -h localhost transit_test
+psql -h localhost -d transit_test -v ON_ERROR_STOP=1 -f sql/schema.sql
+```
+
+To execute the representative queries against the populated database:
+
+```bash
+psql -h localhost -d transit -v ON_ERROR_STOP=1 -f sql/queries.sql
+```
+
+Schema restoration and query execution were verified.
+A complete end-to-end rebuild of the data collection and
+analysis pipeline was not independently tested.
+
+## Limitations
+
+- Geographic proximity is based on straight-line distance
+  rather than actual walking routes.
+
+- Population-weighted centers do not represent the exact
+  location of every resident.
+
+- The GTFS datasets do not contain wheelchair boarding
+  information, limiting the assessment of physical accessibility.
+
+- Scheduled service frequency does not account for delays,
+  cancellations, or actual passenger experiences.
+
+- Service frequency is based on one selected weekday.
+
+- The transportation gap score uses equal weighting and
+  is not an externally validated accessibility index.
+
+- K-means clustering is exploratory and does not establish
+  causal relationships.
+
+- Updated GTFS datasets may produce different results because
+  transportation schedules change over time.
+
